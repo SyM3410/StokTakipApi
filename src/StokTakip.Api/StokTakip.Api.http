@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:5080
+
+### Tüm ürünler
+GET {{baseUrl}}/api/products
+
+### Arama + kategori filtresi
+GET {{baseUrl}}/api/products?categoryId=1&search=krem
+
+### Yeni ürün
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Şampuan 400 ml",
+  "sku": "koz-003",
+  "price": 159.90,
+  "stockQuantity": 25,
+  "criticalLevel": 5,
+  "categoryId": 1
+}
+
+### Stok girişi
+POST {{baseUrl}}/api/products/1/stock-in
+Content-Type: application/json
+
+{ "quantity": 10, "note": "Tedarikçiden geldi" }
+
+### Stok çıkışı (fazla isteyince 409 döner)
+POST {{baseUrl}}/api/products/2/stock-out
+Content-Type: application/json
+
+{ "quantity": 100, "note": "Sipariş #123" }
+
+### Kritik stoktaki ürünler
+GET {{baseUrl}}/api/products/critical
+
+### Ürünün stok hareketleri
+GET {{baseUrl}}/api/products/1/movements
+
+### Kategoriler
+GET {{baseUrl}}/api/categories
